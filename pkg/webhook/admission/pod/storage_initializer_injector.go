@@ -1493,4 +1493,3 @@ func istioStatusMapValue(parsedStatus any) map[string]any {
 	return statusMap
 }
 
-
