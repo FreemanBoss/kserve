@@ -7558,8 +7558,8 @@ func TestStorageInitializerUIDForIstioCNIMalformedStatus(t *testing.T) {
 		t.Run(status, func(t *testing.T) {
 			pod := &corev1.Pod{
 				ObjectMeta: metav1.ObjectMeta{Annotations: map[string]string{
-					constants.IstioTrafficAnnotation:     "true",
-					constants.IstioStatusAnnotation:      status,
+					constants.IstioInterceptionModeAnnotation: constants.IstioInterceptModeRedirect,
+					constants.IstioSidecarStatusAnnotation:    status,
 				}},
 				Spec: corev1.PodSpec{
 					InitContainers: []corev1.Container{{Name: constants.StorageInitializerContainerName}},
