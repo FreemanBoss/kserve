@@ -7560,11 +7560,10 @@ func TestStorageInitializerUIDForIstioCNIMalformedStatus(t *testing.T) {
 				ObjectMeta: metav1.ObjectMeta{Annotations: map[string]string{
 					constants.IstioTrafficAnnotation:     "true",
 					constants.IstioStatusAnnotation:      status,
-					constants.IstioRedirectExcludePorts:  "15020",
 				}},
 				Spec: corev1.PodSpec{
 					InitContainers: []corev1.Container{{Name: constants.StorageInitializerContainerName}},
-					Containers:     []corev1.Container{{Name: constants.IstioSidecarContainerName}},
+					Containers:     []corev1.Container{{Name: "istio-proxy"}},
 				},
 			}
 			injector := &StorageInitializerInjector{}
